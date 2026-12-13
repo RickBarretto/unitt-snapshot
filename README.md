@@ -3,9 +3,9 @@
 <p align="center"><i>Keep expected output in ordinary files.</i></p>
 
 <p align="center">
-    <a href="https://arturo-lang.io/"><img src="https://img.shields.io/badge/language-Arturo-000000?style=flat" alt="Language: Arturo" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/github/license/RickBarretto/unitt-snapshot?style=flat" alt="MIT License" /></a>
-    <a href="https://github.com/RickBarretto/unitt-snapshot/actions"><img src="https://img.shields.io/github/actions/workflow/status/RickBarretto/unitt-snapshot/test.yml?style=flat" alt="CI status" /></a>
+    <a href="https://arturo-lang.io/"><img src="https://img.shields.io/badge/language-Arturo-000000?style=flat&amp;colorA=000000&amp;colorB=000000" alt="Language: Arturo" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/RickBarretto/unitt-snapshot?style=flat&amp;colorA=000000&amp;colorB=000000" alt="MIT License" /></a>
+    <a href="https://github.com/RickBarretto/unitt-snapshot/actions"><img src="https://img.shields.io/github/actions/workflow/status/RickBarretto/unitt-snapshot/test.yml?style=flat&amp;colorA=000000&amp;colorB=000000" alt="CI status" /></a>
 </p>
 
 Compare generated output against committed fixtures with **snapshot**, a plugin for [Unitt](https://github.com/RickBarretto/unitt).
