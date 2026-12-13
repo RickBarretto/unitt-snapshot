@@ -1,0 +1,7 @@
+describe "snapshot formats" [
+    it "compares exact text, ordered JSON and binary bytes" [
+        snapshot "greeting.txt" "Olá\n"
+        snapshot.json "user.json" #[name: "Ada" flags: #[beta: true admin: false]]
+        snapshot.binary "bytes.bin" to :binary [0 128 255]
+    ]
+]

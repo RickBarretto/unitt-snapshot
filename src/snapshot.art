@@ -1,0 +1,36 @@
+unless set? 'unitt -> import "unitt"!
+
+export module [
+    import ./"formats.art"!
+    import ./"storage.art"!
+
+    snapshot: method.public [filename :string value][
+        discard unitt\trial []
+        title: "Snapshot: " ++ filename
+        details: new #[]
+        passed?: false
+        failure: try [
+            selected: select ['json 'art 'binary] 'kind -> attr kind
+            if (size selected) > 1 -> throw "Choose one snapshot format."
+            format: (empty? selected)? -> 'text -> first selected
+            binaryMode: format = 'binary
+            payload: \formats\payload format value
+            location: \storage\target filename
+            before: \storage\readCurrent location binaryMode
+            when [
+                before = payload -> passed?: true
+                and? (key? env "UNITT_SNAPSHOT_COMMAND") [env\["UNITT_SNAPSHOT_COMMAND"] = "update"] [
+                    \storage\update location before payload binaryMode
+                    passed?: true
+                ]
+                null? before -> details\message: "Snapshot is missing. Run snapshot update to create it."
+                true [
+                    details\expected: \formats\diagnostic format before
+                    details\actual: \formats\diagnostic format payload
+                ]
+            ]
+        ]
+        if error? failure -> details\message: failure\message
+        unitt\record.details:details title passed?
+    ]
+]

@@ -1,0 +1,12 @@
+arguments: arg
+if or? (empty? arguments) [in? first arguments ["--help" "-h"]] [
+    print "Usage: snapshot update [Unitt options]"
+    exit
+]
+unless (first arguments) = "update" ->
+    panic.unstyled.code:2 "Usage: snapshot update [Unitt options]"
+
+; Scope the worker setting to this invocation and stream Unitt's output.
+command: "UNITT_SNAPSHOT_COMMAND=update unitt"
+status: execute.code.directly.args:(drop arguments) command
+unless zero? status -> panic.unstyled.code:status ""

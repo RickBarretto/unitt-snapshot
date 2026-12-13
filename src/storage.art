@@ -1,0 +1,70 @@
+storage: module [
+    root: path\current
+    reserved: ".unitt-snapshot-"
+
+    components: method [name][
+        if or? (absolute? name) [or? (in? ":" name) (in? "\\" name)] ->
+            throw "Snapshot paths must be project-relative and use forward slashes."
+        parts: split.by:"/" name
+        unless every? parts 'part [
+            not? any? @[
+                empty? strip part
+                in? part ["." ".."]
+                prefix? (lower part) \reserved
+                suffix? part "."
+                suffix? part " "
+                in? "\x00" part
+            ]
+        ] -> throw "Invalid snapshot path component."
+        parts
+    ]
+
+    target: method.public [name][
+        settings: env
+        directory: (key? settings "UNITT_SNAPSHOT_DIR")? -> settings\["UNITT_SNAPSHOT_DIR"] -> "specs/snapshots"
+        parts: (\components directory) ++ \components name
+        location: \root
+        loop parts 'part [
+            location: join.path @[location part]
+            if symlink? location -> throw "Snapshot paths cannot contain symbolic links."
+        ]
+        location
+    ]
+
+    readCurrent: method.public [location binaryMode][
+        if directory? location -> throw "Snapshot path points to a directory."
+        unless file? location -> return null
+        if binaryMode -> return read.binary location
+        read.file location
+    ]
+
+    update: method.public [location before payload binaryMode][
+        parent: extract.directory location
+        write.directory null parent
+        lock: join.path @[parent \reserved ++ "lock-" ++ extract.basename location]
+        token: join.with:"-" @[process\id random.secure 100000000 999999999 random.secure 100000000 999999999]
+        stage: join.path @[parent \reserved ++ "stage-" ++ token]
+        locked?: false
+        failure: try [
+            write.binary payload stage
+            ; A hard link claims the lock only if its name is free.
+            claim: try [symlink.hard stage lock]
+            if error? claim [
+                if exists? lock -> throw "Snapshot update collision. Another writer holds the lock."
+                throw claim
+            ]
+            locked?: true
+            if symlink? location -> throw "Snapshot paths cannot contain symbolic links."
+            current: \readCurrent location binaryMode
+            unless current = payload [
+                unless current = before -> throw "Snapshot update collision. The file changed before publication."
+                move stage location
+            ]
+        ]
+        unlockFailure: try [if locked? -> delete lock]
+        cleanupFailure: try [if file? stage -> delete stage]
+        if error? failure -> throw failure
+        if error? unlockFailure -> throw unlockFailure
+        if error? cleanupFailure -> throw cleanupFailure
+    ]
+]

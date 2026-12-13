@@ -1,0 +1,7 @@
+renderButton: $[label] -> "<button>" ++ label ++ "</button>"
+
+describe "HTML generation" [
+    it "renders a button" [
+        snapshot "button.html" renderButton "Submit"
+    ]
+]

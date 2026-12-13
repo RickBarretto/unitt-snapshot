@@ -1,0 +1,42 @@
+formats: module [
+    jsonData: method [value][
+        when [
+            dictionary? value [
+                result: new #[]
+                loop (sort.sensitive keys value) 'key [
+                    set result key (\jsonData value\[key])
+                ]
+                result
+            ]
+            block? value -> map value 'item -> \jsonData item
+            in? (type value) [:null :logical :integer :floating :string] [
+                if floating? value [
+                    if (write.json.compact value null) = "null" -> throw "JSON numbers must be finite."
+                ]
+                value
+            ]
+            true -> throw "Snapshot JSON requires JSON-compatible data."
+        ]
+    ]
+
+    payload: method.public [format value][
+        when [
+            format = 'json -> write.json (\jsonData value) null
+            format = 'art -> express.pretty.safe value
+            format = 'binary [
+                unless binary? value -> throw "A binary snapshot requires a binary value."
+                value
+            ]
+            true [
+                unless string? value -> throw "A text snapshot requires a string."
+                value
+            ]
+        ]
+    ]
+
+    diagnostic: method.public [format value][
+        if format <> 'binary -> return value
+        hex: join.words map (to :block value) 'byte -> to.format:"02X" :string byte
+        #[type: "binary" value: hex length: size value]
+    ]
+]
