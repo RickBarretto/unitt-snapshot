@@ -1,6 +1,6 @@
 entry: "src/snapshot"
 executable: "src/app"
-depends: [[unitt >= 4.0.0-rc.3]]
+depends: [[unitt >= 4.0.0]]
 requires: [>= 0.11.0]
 name: "snapshot"
 description: "File snapshot assertions for Unitt"

@@ -5,17 +5,17 @@ repo=$(cd "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 packages="$work/.arturo/packages"
-mkdir -p "$packages/cache/snapshot/0.1.0" "$packages/specs/snapshot" "$work/project/specs" "$packages/bin"
+mkdir -p "$packages/cache/snapshot/1.0.0" "$packages/specs/snapshot" "$work/project/specs" "$packages/bin"
 for dep in unitt climax progressive; do
     for part in cache specs; do
         ln -s "$HOME/.arturo/packages/$part/$dep" "$packages/$part/$dep"
     done
 done
-cp -R "$repo/src" "$repo/info.art" "$packages/cache/snapshot/0.1.0/"
-sed 's|src/snapshot"|src/snapshot.art"|' "$repo/info.art" > "$packages/specs/snapshot/0.1.0.art"
-echo 'version: 0.1.0' >> "$packages/specs/snapshot/0.1.0.art"
+cp -R "$repo/src" "$repo/info.art" "$packages/cache/snapshot/1.0.0/"
+sed 's|src/snapshot"|src/snapshot.art"|' "$repo/info.art" > "$packages/specs/snapshot/1.0.0.art"
+echo 'version: 1.0.0' >> "$packages/specs/snapshot/1.0.0.art"
 printf '#!/usr/bin/env bash\narturo "%s" "$@"\n' \
-    "$packages/cache/snapshot/0.1.0/src/app.art" > "$packages/bin/snapshot"
+    "$packages/cache/snapshot/1.0.0/src/app.art" > "$packages/bin/snapshot"
 chmod +x "$packages/bin/snapshot"
 export PATH="$packages/bin:$PATH"
 export HOME="$work"

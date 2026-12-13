@@ -1,6 +1,6 @@
 # Contributing
 
-Run these commands from the repository root with Arturo 0.11 and Unitt 4.0.0-rc.3 installed.
+Run these commands from the repository root with Arturo 0.11 and Unitt 4.0.0 installed.
 
 ```sh
 unitt

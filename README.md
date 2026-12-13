@@ -29,7 +29,7 @@ describe "HTML generation" [
 ```
 
 > [!IMPORTANT]
-> Requires **Arturo 0.11 or later** and **Unitt 4.0.0-rc.3 or later**.
+> Requires **Arturo 0.11 or later** and **Unitt 4.0.0 or later**.
 
 [At a glance](#at-a-glance) · [Installation](#installation) · [Quick start](#quick-start) · [Run tests](#run-tests) ·
 [Write tests](#write-tests) · [Use from Arturo](#use-from-arturo) · [Documentation](#documentation)
