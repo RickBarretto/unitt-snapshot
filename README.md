@@ -1,6 +1,14 @@
 <h1 align="center"><i>snapshot ❛<b>Say cheese!</b>❜</i></h1>
 
-<p align="center"><i>Keep expected output in ordinary files.</i></p>
+<p align="center">
+    <i>Keep expected output in ordinary files.</i>
+    <br><br><br>
+    <img src="./docs/arturo-light-mode.png#gh-light-mode-only" alt="Arturo logo" width="20" />
+    <img src="./docs/arturo-dark-mode.png#gh-dark-mode-only" alt="Arturo logo" width="20" />
+    <br>
+    <b>~ CODE IS ART ~</b>
+    <br><br>
+</p>
 
 <p align="center">
     <a href="https://arturo-lang.io/"><img src="https://img.shields.io/badge/language-Arturo-000000?style=flat&amp;colorA=000000&amp;colorB=000000" alt="Language: Arturo" /></a>
