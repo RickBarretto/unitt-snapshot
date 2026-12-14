@@ -16,9 +16,10 @@
     <a href="https://github.com/RickBarretto/unitt-snapshot/actions"><img src="https://img.shields.io/github/actions/workflow/status/RickBarretto/unitt-snapshot/test.yml?style=flat&amp;colorA=000000&amp;colorB=000000" alt="CI status" /></a>
 </p>
 
-Compare generated output against committed fixtures with **snapshot**, a plugin for [Unitt](https://github.com/RickBarretto/unitt).
+Compare generated output against committed fixtures with **snapshot**, a plugin
+for [Unitt].
 
-```arturo
+~~~~ arturo
 renderButton: $[label] -> "<button>" ++ label ++ "</button>"
 
 describe "HTML generation" [
@@ -26,17 +27,23 @@ describe "HTML generation" [
         snapshot "button.html" renderButton "Submit"
     ]
 ]
-```
+~~~~
 
 > [!IMPORTANT]
 > Requires **Arturo 0.11 or later** and **Unitt 4.0.0 or later**.
 
-[At a glance](#at-a-glance) · [Installation](#installation) · [Quick start](#quick-start) · [Run tests](#run-tests) ·
-[Write tests](#write-tests) · [Use from Arturo](#use-from-arturo) · [Documentation](#documentation)
+[At a glance](#at-a-glance) · [Installation](#installation) ·
+[Quick start](#quick-start) · [Run tests](#run-tests) ·
+[Write tests](#write-tests) · [Use from Arturo](#use-from-arturo) ·
+[Documentation](#documentation)
 
-## At a glance
+[Unitt]: https://github.com/RickBarretto/unitt
 
-```text
+
+At a glance
+-----------
+
+~~~~ text
 specs/html.spec.art
   HTML generation
     FAIL    renders a button
@@ -44,65 +51,82 @@ specs/html.spec.art
         Line 1, column 9
         - "<button>Submit</button>"
         + "<button>Cancel</button>"
-```
+~~~~
 
-Review changes with Git and inspect snapshots with the tools you already use for their file formats.
+Review changes with Git and inspect snapshots with the tools you already use
+for their file formats.
 
-## Installation
 
-```sh
+Installation
+------------
+
+~~~~ sh
 arturo -p install snapshot
-```
+~~~~
 
-Keep Arturo’s package binaries directory on your PATH so you can run `unitt` and `snapshot`.
+Keep Arturo’s package binaries directory on your PATH so you can run `unitt`
+and `snapshot`.
 
-## Quick start
 
-Save the opening example as `specs/html.spec.art`. Add the plugin to your project’s `config.art`.
+Quick start
+-----------
 
-```arturo
+Save the opening example as `specs/html.spec.art`. Add the plugin to your
+project’s `config.art`.
+
+~~~~ arturo
 plugins: ["snapshot"]
-```
+~~~~
 
-Run these commands from the project root. The first creates `specs/snapshots/button.html`, and the second checks it. Commit the snapshot alongside the spec.
+Run these commands from the project root. The first creates
+`specs/snapshots/button.html`, and the second checks it. Commit the snapshot
+alongside the spec.
 
-```sh
+~~~~ sh
 snapshot update --file specs/html.spec.art
 unitt
-```
+~~~~
 
 Change `"Submit"` to `"Cancel"` and rerun `unitt` to see the diff.
 
-## Run tests
 
-```sh
+Run tests
+---------
+
+~~~~ sh
 unitt
 unitt --reporter json
 snapshot update --file specs/html.spec.art
-```
+~~~~
 
-| Snapshot | `unitt` | `snapshot update` |
-| --- | --- | --- |
-| Missing | Fails | Creates |
-| Matching | Passes | Passes |
-| Different | Fails | Replaces |
+| Snapshot  | `unitt` | `snapshot update` |
+| --------- | ------- | ----------------- |
+| Missing   | Fails   | Creates           |
+| Matching  | Passes  | Passes            |
+| Different | Fails   | Replaces          |
 
-## Write tests
 
-Call `snapshot` inside a Unitt case. Give each snapshot a unique filename relative to `specs/snapshots`. Use a nested path if several specs need the same basename.
+Write tests
+-----------
 
-```arturo
+Call `snapshot` inside a Unitt case. Give each snapshot a unique filename
+relative to `specs/snapshots`. Use a nested path if several specs need the same
+basename.
+
+~~~~ arturo
 snapshot "button.html" "<button>Submit</button>"
 snapshot.json "user.json" #[name: "Ada"]
 snapshot.art "config.art" #[enabled: true]
 snapshot.binary "logo.png" read.binary "assets/logo.png"
-```
+~~~~
 
-## Use from Arturo
+
+Use from Arturo
+---------------
 
 Import each package on its own line.
 
-```arturo
+~~~~ arturo
 import "unitt"!
 import "snapshot"!
 
@@ -111,14 +135,16 @@ it "greets Arturo" [
 ]
 
 unitt\report 'full
-```
+~~~~
 
-## Documentation
 
-- [Snapshot API](docs/API.md)
-- [Command line](docs/CLI.md)
-- [Programmatic usage and reporting](docs/PROGRAMMATIC.md)
-- [Standalone example](example)
-- [More examples](specs)
-- [Contributing](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
+Documentation
+-------------
+
+ -  [Snapshot API](docs/API.md)
+ -  [Command line](docs/CLI.md)
+ -  [Programmatic usage and reporting](docs/PROGRAMMATIC.md)
+ -  [Standalone example](example)
+ -  [More examples](specs)
+ -  [Contributing](CONTRIBUTING.md)
+ -  [Changelog](CHANGELOG.md)
